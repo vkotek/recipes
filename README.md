@@ -1,4 +1,4 @@
-# Vojtovo Cookbook
+# Vojta Cooks
 
 A modern plant-based recipe collection and interactive kitchen companion powered by GitHub Pages and Jekyll. Each recipe is a Markdown file in `_recipes/`. The landing page features full-text search, category & tag filtering, nutrition badges, and saved favorites; selecting a recipe opens a two-column kitchen workspace with interactive cooking tools.
 
