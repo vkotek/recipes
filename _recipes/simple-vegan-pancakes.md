@@ -9,6 +9,8 @@ tags:
   - quick
 servings: 4
 source: https://www.noracooks.com/vegan-pancakes/
+icon: /assets/images/icons/simple-vegan-pancakes.webp
+icon_alt: Illustrated stack of fluffy golden vegan pancakes with maple syrup, butter, blueberries, and raspberries
 ---
 
 Makes about 8 pancakes. The recipe notes suggest using a little less oil or adjusting the liquid if adding banana.

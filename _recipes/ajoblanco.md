@@ -11,6 +11,8 @@ tags:
 servings: 2
 prep_time: 15 minutes
 source: https://jamon.cz/blog/1092-ajoblanco-s-jamonem-studeny-krem-z-mandli-a-cesneku
+icon: /assets/images/icons/ajoblanco.webp
+icon_alt: Illustrated ceramic bowl of chilled almond garlic soup with white grapes, sliced almonds, and olive oil
 ---
 
 A classic Andalusian chilled soup (*studený krém z mandlí a česneku*) originating from the region between Málaga, Granada, and Almería. Blanched almonds, garlic, and soaked bread are emulsified with extra-virgin olive oil, sherry vinegar, and cold water into a silky soup or thick cream, then chilled and topped with sweet halved white grapes and toasted almonds.

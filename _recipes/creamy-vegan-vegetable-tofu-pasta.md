@@ -10,6 +10,8 @@ tags:
   - vegetables
 servings: 4
 source: https://youtu.be/qCjpMEvOLw8?is=N6hRMh5GXgV6oEnT
+icon: /assets/images/icons/creamy-vegan-vegetable-tofu-pasta.webp
+icon_alt: Illustrated ceramic bowl of creamy pasta with browned mushrooms, courgette, spinach, and seared tofu
 ---
 
 A creamy, plant-based pasta with caramelized mushrooms and onions, blended tofu and chickpeas, and fresh vegetables. Some ingredient weights were not specified in the source; package-size amounts below are convenient estimates.

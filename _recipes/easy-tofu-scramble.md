@@ -13,6 +13,8 @@ servings: 3
 prep_time: 5 minutes
 cook_time: 10 minutes
 source: "https://www.noracooks.com/tofu-scramble/"
+icon: /assets/images/icons/easy-tofu-scramble.webp
+icon_alt: Illustrated skillet of golden turmeric tofu scramble with sliced avocado and herbs
 ---
 
 A protein-packed, one-pan scramble that channels the nostalgic "eggy" flavor of childhood breakfasts — kala namak (black salt) does the heavy lifting, and it's ready in just 10 minutes.

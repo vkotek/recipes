@@ -12,6 +12,8 @@ servings: 12
 prep_time: 40 minutes
 cook_time: 25 minutes
 source: https://soucitne.cz/recepty/veganska-vanocka
+icon: /assets/images/icons/vanocka.webp
+icon_alt: Illustrated golden braided Czech Christmas bread with sliced almonds, raisins, and powdered sugar
 ---
 
 Tradiční sváteční pletenec v rostlinné verzi. Z uvedeného množství lze uplést jednu velkou nebo dvě menší vánočky (přibližně 12 plátků).

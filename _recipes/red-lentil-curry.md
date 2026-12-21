@@ -12,6 +12,8 @@ servings: 4
 prep_time: 10 minutes
 cook_time: 35 minutes
 source: https://rainbowplantlife.com/vegan-red-lentil-curry/
+icon: /assets/images/icons/red-lentil-curry.webp
+icon_alt: Illustrated terracotta bowl of spiced red lentil curry with coconut swirl, cilantro, and lime
 ---
 
 An ultra-creamy, Indian-inspired lentil curry made in one pot with pantry staples. Total time is about 45 minutes.

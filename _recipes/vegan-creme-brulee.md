@@ -9,6 +9,8 @@ tags:
   - make-ahead
 servings: 4
 source: https://www.veganfoodandliving.com/vegan-recipes/vegan-creme-brulee/
+icon: /assets/images/icons/vegan-creme-brulee.webp
+icon_alt: Illustrated terracotta ramekin of caramelized vegan crème brûlée with raspberries, mint, and brass spoon
 ---
 
 A dairy-free custard made with silken tofu and soya milk, finished with a crackly brown-sugar top.

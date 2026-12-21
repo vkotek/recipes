@@ -13,6 +13,8 @@ tags:
 servings: 4
 prep_time: 10 minutes
 cook_time: 0 minutes
+icon: /assets/images/icons/creamy-edamame-avocado-spread.webp
+icon_alt: Illustrated terracotta bowl of creamy green edamame avocado spread with lime, sesame seeds, and wooden spreader
 ---
 
 A quick, protein-rich plant-based spread that's anything but bland — white miso, lime zest, and toasted sesame oil give it serious depth.

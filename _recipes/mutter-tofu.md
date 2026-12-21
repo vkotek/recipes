@@ -10,6 +10,8 @@ tags:
   - peas
 servings: 4
 source: https://www.youtube.com/watch?v=R0J-7r_Zgoo
+icon: /assets/images/icons/mutter-tofu.webp
+icon_alt: Illustrated terracotta bowl of mutter tofu curry with golden tofu cubes, green peas, and cilantro
 ---
 
 A plant-based take on matar paneer with crispy oven-baked tofu, green peas, and a warmly spiced tomato-cashew gravy. Serves about 4.

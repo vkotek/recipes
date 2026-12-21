@@ -14,6 +14,8 @@ servings: 6
 prep_time: 30 minutes
 cook_time: 25 minutes
 source: "https://halleburns.substack.com/p/my-vegan-flax-cinnamon-roll-recipe"
+icon: /assets/images/icons/vegan-flax-cinnamon-rolls.webp
+icon_alt: Illustrated golden vegan cinnamon roll drizzled with vanilla icing on a speckled ceramic plate
 ---
 
 A pillowy, bakery-style vegan cinnamon roll built on a high-hydration flax dough — soft, glossy, and made for a cold morning with a hot drink. Yields 6 generously sized rolls.

@@ -12,6 +12,8 @@ tags:
 servings: 4
 prep_time: 10 minutes
 cook_time: 0 minutes
+icon: /assets/images/icons/tofu-garlic-spread.webp
+icon_alt: Illustrated terracotta bowl of whipped tofu garlic spread with chopped chives, black pepper, and garlic clove
 ---
 
 A quick, no-cook spread that comes together in minutes and packs a serious garlicky punch plus a good dose of protein from the tofu.

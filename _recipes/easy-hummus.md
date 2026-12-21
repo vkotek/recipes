@@ -9,6 +9,8 @@ tags:
   - Mediterranean
 servings: 6
 source: https://www.inspiredtaste.net/15938/easy-and-smooth-hummus-recipe/
+icon: /assets/images/icons/easy-hummus.webp
+icon_alt: Illustrated terracotta bowl of swirled creamy hummus with olive oil, chickpeas, paprika, and parsley
 ---
 
 Creamy, lemony hummus. The whole recipe makes about 1.5 cups, or roughly six 1/4-cup servings.

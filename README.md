@@ -20,6 +20,8 @@ cook_time: 30 minutes
 source: https://example.com/vegetable-soup
 image: /assets/images/vegetable-soup.jpg
 image_alt: A bowl of vegetable soup with fresh herbs
+icon: /assets/images/icons/vegetable-soup.webp
+icon_alt: Illustrated bowl of vegetable soup with fresh herbs
 ---
 
 ### Ingredients
@@ -43,7 +45,15 @@ image_alt: A bowl of vegetable soup with fresh herbs
 | **Fat** | 2 g | 8 g |
 ```
 
-The `title` is required. `description`, `category`, `tags`, `servings`, `prep_time`, `cook_time`, `source`, `image`, and `image_alt` are optional. Put recipe photos in `assets/images/` and use a site-root path such as `/assets/images/vegetable-soup.jpg`.
+The `title` is required. `description`, `category`, `tags`, `servings`, `prep_time`, `cook_time`, `source`, `image`, `image_alt`, `icon`, and `icon_alt` are optional.
+
+### Recipe visuals (`image` → `icon` → fallback)
+
+Each recipe card picks the best available visual automatically:
+
+1. **`image`** — a full recipe photo stored in `assets/images/` (shown as the card thumbnail and full-width hero image).
+2. **`icon`** — a transparent-background food illustration stored in `assets/images/icons/` (centered inside a category-tinted frame on cards, and as a square badge beside the title on the recipe page).
+3. **Category fallback** — a clean line icon tinted with the recipe's category palette if neither `image` nor `icon` is set.
 
 ### Features
 

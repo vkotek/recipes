@@ -10,6 +10,8 @@ tags:
 servings: 10
 prep_time: 10 minutes
 cook_time: 55 minutes
+icon: /assets/images/icons/vegan-banana-bread.webp
+icon_alt: Illustrated loaf of vegan banana bread with two thick walnut slices on a ceramic plate
 ---
 
 A tried-and-true classic vegan banana bread. Ovens vary; start checking the loaf at about 50 minutes.

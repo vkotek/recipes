@@ -87,11 +87,20 @@
           {% endif %}
         </div>
 
-        <h1>{{ page.title | escape }}</h1>
+        <div class="recipe-hero-heading{% if page.icon and page.image == nil %} has-icon{% endif %}">
+          {% if page.icon and page.image == nil %}
+            <div class="recipe-hero-icon-frame" data-cat="{{ cat_lower | escape }}">
+              <img class="recipe-hero-icon-img" src="{{ page.icon | relative_url }}" alt="{{ page.icon_alt | default: page.title | escape }}">
+            </div>
+          {% endif %}
+          <div class="recipe-hero-title-wrap">
+            <h1>{{ page.title | escape }}</h1>
 
-        {% if page.description %}
-          <p class="recipe-lead">{{ page.description | escape }}</p>
-        {% endif %}
+            {% if page.description %}
+              <p class="recipe-lead">{{ page.description | escape }}</p>
+            {% endif %}
+          </div>
+        </div>
 
         <div class="recipe-meta-grid" aria-label="Recipe overview">
           {% if page.servings %}
