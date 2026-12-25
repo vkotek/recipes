@@ -12,6 +12,8 @@ servings: 6
 prep_time: 15 minutes
 cook_time: 30 minutes
 source: "https://www.twospoons.ca/creamy-mushroom-vegan-risotto/"
+icon: /assets/images/icons/creamy-vegan-mushroom-risotto.webp
+icon_alt: Illustrated speckled ceramic bowl of creamy vegan mushroom risotto with sliced mushrooms and fresh parsley
 ---
 
 A rich, creamy and cheesy-tasting risotto that happens to be 100% plant-based and gluten-free. Umami-packed balsamic-glazed mushrooms make this deceptively simple 10-ingredient dish feel decadent and gourmet.
