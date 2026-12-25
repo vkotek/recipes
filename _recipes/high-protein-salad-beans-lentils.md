@@ -11,7 +11,7 @@ servings: 4
 prep_time: 5 minutes
 source: "https://www.contentednesscooking.com/high-protein-salad/"
 icon: /assets/images/icons/high-protein-salad-beans-lentils.webp
-icon_alt: Illustrated bowl of high-protein bean and lentil salad with arugula and creamy dressing
+icon_alt: "Illustrated High Protein Salad (Beans & Lentils) garnished with peanut butter, tahini, tamari"
 ---
 
 A no-cook, pantry-friendly salad that answers the "where do vegans get protein?" question with a one-two punch of green kidney beans and lentils. A creamy peanut-tahini dressing brightened with caper brine, tamari, and hot sauce brings serious flavor with barely any effort. Naturally vegan and gluten-free (with tamari).
