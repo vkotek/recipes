@@ -10,7 +10,7 @@ servings: 4
 prep_time: 10 minutes
 source: "https://wellvegan.com/curried-chickpea-avocado-salad"
 icon: /assets/images/icons/curried-chickpea-avocado-salad.webp
-icon_alt: Illustrated bowl of curried chickpea avocado salad with carrots, raisins, and almonds
+icon_alt: Illustrated Curried Chickpea Avocado Salad garnished with raw sliced almonds, avocado, lemon
 ---
 
 A creamy, mayo-free chickpea salad that gets its richness from mashed avocado instead. Curry powder, golden raisins, crunchy almonds, and a squeeze of lemon make it a no-cook lunch you'll want to make every week. Naturally vegan, gluten-free, and ready in about 10 minutes.
