@@ -3,11 +3,9 @@ title: Creamy Vegan Mushroom Risotto
 description: "A rich, creamy and cheesy-tasting risotto that's 100% plant-based and gluten-free, loaded with umami balsamic-glazed mushrooms."
 category: Dinner
 tags:
-  - vegan
-  - risotto
-  - mushrooms
+  - rice
   - gluten-free
-  - italian
+  - easy
 servings: 6
 prep_time: 15 minutes
 cook_time: 30 minutes

@@ -3,10 +3,9 @@ title: Easy Hummus
 description: Smooth, fluffy hummus made with chickpeas, tahini, lemon, and garlic.
 category: Snack
 tags:
-  - vegan
-  - dip
-  - chickpeas
-  - Mediterranean
+  - spread
+  - easy
+  - no-cook
 servings: 6
 source: https://www.inspiredtaste.net/15938/easy-and-smooth-hummus-recipe/
 icon: /assets/images/icons/easy-hummus.webp

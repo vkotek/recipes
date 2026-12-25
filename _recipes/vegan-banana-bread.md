@@ -3,10 +3,9 @@ title: Vegan Banana Bread
 description: Moist classic vegan banana bread for a snack or an easy breakfast.
 category: Baking
 tags:
-  - vegan
-  - baking
-  - banana
-  - breakfast
+  - bread
+  - easy
+  - sweet
 servings: 10
 prep_time: 10 minutes
 cook_time: 55 minutes

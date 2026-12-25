@@ -3,10 +3,8 @@ title: Vegan Crème Brûlée
 description: Silken tofu custard with a crisp caramelized sugar topping.
 category: Dessert
 tags:
-  - vegan
-  - dessert
-  - tofu
-  - make-ahead
+  - sweet
+  - meal-prep
 servings: 4
 source: https://www.veganfoodandliving.com/vegan-recipes/vegan-creme-brulee/
 icon: /assets/images/icons/vegan-creme-brulee.webp

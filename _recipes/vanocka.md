@@ -3,11 +3,8 @@ title: Vánočka (Czech Christmas Bread)
 description: Traditional Czech braided Christmas bread with raisins and citrus, written in Czech.
 category: Baking
 tags:
-  - vegan
-  - Czech
-  - Christmas
   - bread
-  - baking
+  - sweet
 servings: 12
 prep_time: 40 minutes
 cook_time: 25 minutes

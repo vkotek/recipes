@@ -3,11 +3,9 @@ title: Mutter Tofu (Vegan Matar Paneer)
 description: Crispy oven-baked tofu, green peas, and a warmly spiced tomato-cashew gravy.
 category: Dinner
 tags:
-  - vegan
-  - Indian-inspired
   - curry
-  - tofu
-  - peas
+  - high-protein
+  - easy
 servings: 4
 source: https://www.youtube.com/watch?v=R0J-7r_Zgoo
 icon: /assets/images/icons/mutter-tofu.webp

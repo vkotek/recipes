@@ -3,13 +3,9 @@ title: "Creamy Edamame & Avocado Spread"
 description: A quick, protein-rich plant-based spread with white miso, lime zest, and toasted sesame oil for serious flavor — perfect on toast, crackers, or veggie sticks.
 category: Snack
 tags:
-  - vegan
   - spread
-  - dip
-  - healthy
-  - edamame
-  - avocado
-  - miso
+  - quick
+  - no-cook
 servings: 4
 prep_time: 10 minutes
 cook_time: 0 minutes

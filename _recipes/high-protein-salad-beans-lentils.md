@@ -3,12 +3,9 @@ title: "High Protein Salad (Beans & Lentils)"
 description: A no-cook, pantry-friendly salad combining green kidney beans and lentils with arugula, capers, and a creamy peanut-tahini dressing for a quick high-protein meal.
 category: Salad
 tags:
-  - vegan
-  - salad
-  - high-protein
-  - beans
-  - lentils
+  - quick
   - no-cook
+  - high-protein
   - gluten-free
 servings: 4
 prep_time: 5 minutes

@@ -3,11 +3,7 @@ title: Curried Chickpea Avocado Salad
 description: A creamy, mayo-free chickpea salad with mashed avocado, curry powder, golden raisins, crunchy almonds, and lemon — ready in about 10 minutes.
 category: Salad
 tags:
-  - vegan
-  - salad
-  - chickpeas
-  - curry
-  - avocado
+  - quick
   - no-cook
   - gluten-free
 servings: 4

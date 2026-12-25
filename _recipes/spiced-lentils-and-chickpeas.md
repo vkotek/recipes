@@ -3,13 +3,9 @@ title: Spiced Lentils and Chickpeas
 description: Indian-inspired lentil dahl with chickpeas, kale, and lemon, served over fluffy basmati rice — freezer-friendly high-protein meal prep.
 category: Dinner
 tags:
-  - vegan
-  - lentils
-  - chickpeas
-  - indian
   - curry
+  - high-protein
   - meal-prep
-  - freezer-friendly
 servings: 8
 prep_time: 10 minutes
 cook_time: 45 minutes

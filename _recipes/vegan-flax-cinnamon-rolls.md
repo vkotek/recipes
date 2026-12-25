@@ -3,13 +3,8 @@ title: Vegan Flax Cinnamon Rolls
 description: Pillowy, bakery-style vegan cinnamon rolls made with a high-hydration flax dough — soft, glossy, and endlessly comforting.
 category: Baking
 tags:
-  - vegan
-  - baking
-  - cinnamon rolls
-  - flax
-  - sweet
-  - breakfast
   - bread
+  - sweet
 servings: 6
 prep_time: 30 minutes
 cook_time: 25 minutes

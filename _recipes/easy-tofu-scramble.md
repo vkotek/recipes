@@ -3,12 +3,9 @@ title: Easy Tofu Scramble
 description: "An easy vegan breakfast staple made with just 7 ingredients in 10 minutes — jammy, creamy, and \"eggy\" thanks to black salt."
 category: Breakfast
 tags:
-  - vegan
-  - tofu
-  - breakfast
-  - egg-free
-  - high-protein
   - quick
+  - easy
+  - high-protein
 servings: 3
 prep_time: 5 minutes
 cook_time: 10 minutes

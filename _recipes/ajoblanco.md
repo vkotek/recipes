@@ -3,11 +3,9 @@ title: Ajoblanco (Chilled Almond & Garlic Soup)
 description: Traditional Andalusian chilled soup blended from blanched almonds, garlic, soaked bread, sherry vinegar, and extra-virgin olive oil, served with white grapes.
 category: Dinner
 tags:
-  - vegan
-  - soup
-  - Spanish
-  - almonds
+  - quick
   - no-cook
+  - easy
 servings: 2
 prep_time: 15 minutes
 source: https://jamon.cz/blog/1092-ajoblanco-s-jamonem-studeny-krem-z-mandli-a-cesneku

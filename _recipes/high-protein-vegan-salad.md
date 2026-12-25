@@ -3,12 +3,7 @@ title: High-Protein Vegan Salad
 description: A meal-sized, grain-free salad with 31 g of complete plant protein per serving from tempeh, tofu, chickpeas, and hemp seeds — light, filling, and meal-prep friendly.
 category: Salad
 tags:
-  - vegan
-  - salad
   - high-protein
-  - tofu
-  - tempeh
-  - chickpeas
   - meal-prep
 servings: 4
 prep_time: 10 minutes

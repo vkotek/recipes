@@ -3,10 +3,9 @@ title: Simple Vegan Pancakes
 description: Fluffy, easy vegan pancakes with a few simple pantry ingredients.
 category: Breakfast
 tags:
-  - vegan
-  - pancakes
-  - breakfast
   - quick
+  - easy
+  - sweet
 servings: 4
 source: https://www.noracooks.com/vegan-pancakes/
 icon: /assets/images/icons/simple-vegan-pancakes.webp

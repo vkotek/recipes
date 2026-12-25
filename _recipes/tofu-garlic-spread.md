@@ -3,11 +3,8 @@ title: Tofu Garlic Spread
 description: A creamy, high-protein, no-cook garlic spread made from tofu, ready in minutes.
 category: Snack
 tags:
-  - vegan
-  - tofu
-  - garlic
   - spread
-  - dip
+  - quick
   - no-cook
 servings: 4
 prep_time: 10 minutes

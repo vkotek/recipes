@@ -3,10 +3,8 @@ title: Red Lentil Curry
 description: A creamy one-pot Indian-inspired curry with red lentils, coconut milk, and warming spices.
 category: Dinner
 tags:
-  - vegan
-  - Indian-inspired
   - curry
-  - lentils
+  - easy
   - gluten-free
 servings: 4
 prep_time: 10 minutes

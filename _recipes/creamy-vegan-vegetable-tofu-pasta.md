@@ -3,11 +3,9 @@ title: Creamy Vegan Vegetable & Tofu Pasta
 description: Creamy blended tofu and chickpea sauce tossed with mushrooms, courgette, spinach, and pasta.
 category: Dinner
 tags:
-  - vegan
   - pasta
-  - tofu
-  - chickpeas
-  - vegetables
+  - high-protein
+  - easy
 servings: 4
 source: https://youtu.be/qCjpMEvOLw8?is=N6hRMh5GXgV6oEnT
 icon: /assets/images/icons/creamy-vegan-vegetable-tofu-pasta.webp
