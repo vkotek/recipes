@@ -14,6 +14,8 @@ servings: 8
 prep_time: 10 minutes
 cook_time: 45 minutes
 source: "https://www.thevegangym.com/recipe-archive"
+icon: /assets/images/icons/spiced-lentils-and-chickpeas.webp
+icon_alt: Illustrated terracotta bowl of spiced lentil and chickpea dahl with kale, coconut swirl, cilantro, and lemon
 ---
 
 An Indian-inspired lentil dahl loaded with chickpeas, kale, and warming spices, served over fluffy basmati rice. This is a high-protein, high-fiber meal-prep staple that freezes beautifully — make a big batch and you'll have lunches ready for weeks.
