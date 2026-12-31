@@ -58,7 +58,7 @@ Each recipe card picks the best available visual automatically:
 ### Features
 
 - **Full-text search, sorting & filtering:** Search across titles, categories, tags, descriptions, and full recipe contents (press `/` anywhere to focus search). Combine with quick category pills, multi-tag filters, and sorting by title, protein, calories, or servings.
-- **Grid & List views + Saved Favorites:** Switch between editorial cards and a compact list view, bookmark favorite recipes locally, or use **Surprise me** to pick a random dish.
+- **Grid & List views + Saved Favorites:** Switch between editorial cards and a compact list view, and bookmark favorite recipes locally.
 - **Light & Dark themes:** Warm artisanal parchment light mode and roasted espresso dark mode, respecting system preferences with a manual toggle.
 - **Two-column kitchen workspace:** Keeps ingredients and equipment in a sticky sidebar alongside numbered method steps on desktop.
 - **Interactive checkboxes & progress tracking:** Tap or click any ingredient or method step to check it off and track completion progress in the toolbar.

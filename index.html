@@ -47,13 +47,6 @@ layout: null
 
         <div class="nav-actions">
           {% if recipes.size > 0 %}
-            <button type="button" id="surprise-btn" class="btn-nav" title="Open a random recipe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
-                <path d="M16 8h.01"/><path d="M12 12h.01"/><path d="M8 16h.01"/><path d="M8 8h.01"/><path d="M16 16h.01"/>
-              </svg>
-              <span>Surprise me</span>
-            </button>
             <button type="button" id="saved-filter-btn" class="btn-nav" aria-pressed="false" title="Show saved favorite recipes">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
@@ -349,7 +342,6 @@ layout: null
             const noResults = document.getElementById('no-results');
             const clearFiltersBtn = document.getElementById('clear-filters-btn');
             const emptyResetBtn = document.getElementById('empty-reset-btn');
-            const surpriseBtn = document.getElementById('surprise-btn');
             const savedFilterBtn = document.getElementById('saved-filter-btn');
             const savedCountBadge = document.getElementById('saved-count-badge');
             const viewGridBtn = document.getElementById('view-grid-btn');
@@ -599,19 +591,7 @@ layout: null
               }
             });
 
-            // 7. Surprise Me (Random Recipe)
-            if (surpriseBtn) {
-              surpriseBtn.addEventListener('click', () => {
-                const visibleRecipes = recipes.filter((r) => !r.hidden);
-                const pool = visibleRecipes.length > 0 ? visibleRecipes : recipes;
-                const pick = pool[Math.floor(Math.random() * pool.length)];
-                if (pick && pick.dataset.url) {
-                  window.location.href = pick.dataset.url;
-                }
-              });
-            }
-
-            // 8. Apply URL Query Parameters (?tag=..., ?category=..., ?q=...)
+            // 7. Apply URL Query Parameters (?tag=..., ?category=..., ?q=...)
             const params = new URLSearchParams(window.location.search);
             const paramTag = params.get('tag');
             const paramCat = params.get('category');
