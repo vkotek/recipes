@@ -195,17 +195,41 @@
       <div class="recipe-content" id="recipe-content">{{ content }}</div>
     </main>
 
-    <!-- Floating Kitchen Timer Dock -->
-    <aside id="timer-dock" class="timer-dock" aria-live="polite" hidden>
-      <div class="timer-display">
-        <span id="timer-label" class="timer-label">Kitchen Timer</span>
-        <span id="timer-clock" class="timer-clock">00:00</span>
+    <!-- Floating Multi-Timer Kitchen Dock -->
+    <aside id="timer-dock" class="timer-dock" aria-label="Kitchen timers" aria-live="polite" hidden>
+      <div class="timer-dock-header">
+        <span id="timer-dock-title" class="timer-dock-title">Kitchen Timers</span>
+        <div class="timer-dock-header-actions">
+          <button type="button" id="timer-new-btn" class="timer-btn" title="Add a custom named timer">+ Timer</button>
+          <button type="button" id="timer-clear-all-btn" class="timer-btn" hidden>Clear all</button>
+        </div>
       </div>
-      <div class="timer-controls">
-        <button type="button" id="timer-pause-btn" class="timer-btn">Pause</button>
-        <button type="button" id="timer-add-btn" class="timer-btn" title="Add 1 minute">+1m</button>
-        <button type="button" id="timer-close-btn" class="timer-btn" aria-label="Dismiss timer">×</button>
-      </div>
+
+      <form id="timer-add-form" class="timer-add-form" hidden>
+        <input
+          type="text"
+          id="timer-name-input"
+          class="timer-input"
+          placeholder="Timer name (e.g. Sauce)"
+          aria-label="Timer name"
+          maxlength="40"
+        >
+        <input
+          type="number"
+          id="timer-minutes-input"
+          class="timer-input timer-input-mins"
+          placeholder="min"
+          aria-label="Minutes"
+          min="1"
+          max="600"
+          step="1"
+          value="5"
+          required
+        >
+        <button type="submit" class="timer-btn timer-btn-primary">Start</button>
+      </form>
+
+      <div id="timer-list" class="timer-list"></div>
     </aside>
 
     <footer class="site-footer">
@@ -538,7 +562,7 @@
           return val * 60;
         }
 
-        function injectStepTimers(container) {
+        function injectStepTimers(container, stepName) {
           const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
           const nodes = [];
           while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -556,6 +580,7 @@
               const numStr = match[1];
               const unitStr = match[2];
               const seconds = parseDurationToSeconds(numStr, unitStr);
+              const defaultName = stepName ? `${stepName} (${fullMatch})` : fullMatch;
 
               if (match.index > lastIdx) {
                 frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index + fullMatch.length)));
@@ -568,7 +593,8 @@
               btn.className = 'inline-timer-btn';
               btn.dataset.seconds = String(seconds);
               btn.dataset.label = fullMatch;
-              btn.title = `Start ${fullMatch} timer`;
+              btn.dataset.name = defaultName;
+              btn.title = `Start ${defaultName} timer`;
               btn.textContent = `⏱️ Timer`;
               frag.appendChild(btn);
 
@@ -581,28 +607,30 @@
           });
         }
 
-        contentEl.querySelectorAll('ol li').forEach((li) => {
-          li.classList.add('step-item');
-          li.setAttribute('role', 'checkbox');
-          li.setAttribute('aria-checked', 'false');
-          li.setAttribute('tabindex', '0');
+        contentEl.querySelectorAll('ol').forEach((ol) => {
+          ol.querySelectorAll(':scope > li').forEach((li, idx) => {
+            li.classList.add('step-item');
+            li.setAttribute('role', 'checkbox');
+            li.setAttribute('aria-checked', 'false');
+            li.setAttribute('tabindex', '0');
 
-          const bodyWrap = document.createElement('div');
-          bodyWrap.className = 'step-body';
-          while (li.firstChild) bodyWrap.appendChild(li.firstChild);
-          injectStepTimers(bodyWrap);
-          li.appendChild(bodyWrap);
+            const bodyWrap = document.createElement('div');
+            bodyWrap.className = 'step-body';
+            while (li.firstChild) bodyWrap.appendChild(li.firstChild);
+            injectStepTimers(bodyWrap, `Step ${idx + 1}`);
+            li.appendChild(bodyWrap);
 
-          li.addEventListener('click', (e) => {
-            if (e.target.tagName === 'A' || e.target.closest('.inline-timer-btn')) return;
-            toggleCheckable(li);
-          });
-          li.addEventListener('keydown', (e) => {
-            if (e.target.closest('.inline-timer-btn')) return;
-            if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault();
+            li.addEventListener('click', (e) => {
+              if (e.target.tagName === 'A' || e.target.closest('.inline-timer-btn')) return;
               toggleCheckable(li);
-            }
+            });
+            li.addEventListener('keydown', (e) => {
+              if (e.target.closest('.inline-timer-btn')) return;
+              if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                toggleCheckable(li);
+              }
+            });
           });
         });
 
@@ -676,21 +704,28 @@
           });
         });
 
-        // 7. Kitchen Timer Dock Logic
+        // 7. Kitchen Multi-Timer Dock Logic
         const timerDock = document.getElementById('timer-dock');
-        const timerLabelEl = document.getElementById('timer-label');
-        const timerClockEl = document.getElementById('timer-clock');
-        const timerPauseBtn = document.getElementById('timer-pause-btn');
-        const timerAddBtn = document.getElementById('timer-add-btn');
-        const timerCloseBtn = document.getElementById('timer-close-btn');
+        const timerDockTitle = document.getElementById('timer-dock-title');
+        const timerListEl = document.getElementById('timer-list');
+        const timerNewBtn = document.getElementById('timer-new-btn');
+        const timerClearAllBtn = document.getElementById('timer-clear-all-btn');
+        const timerAddForm = document.getElementById('timer-add-form');
+        const timerNameInput = document.getElementById('timer-name-input');
+        const timerMinutesInput = document.getElementById('timer-minutes-input');
 
-        let timerRemaining = 0;
-        let timerInterval = null;
-        let timerPaused = false;
+        const timers = [];
+        let nextTimerId = 1;
+        let tickInterval = null;
 
         function formatClock(sec) {
-          const m = Math.floor(sec / 60);
-          const s = sec % 60;
+          const total = Math.max(0, Math.ceil(sec));
+          const h = Math.floor(total / 3600);
+          const m = Math.floor((total % 3600) / 60);
+          const s = total % 60;
+          if (h > 0) {
+            return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          }
           return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
@@ -712,31 +747,200 @@
           } catch (e) {}
         }
 
-        function startKitchenTimer(seconds, label) {
-          if (timerInterval) clearInterval(timerInterval);
-          timerRemaining = seconds;
-          timerPaused = false;
-          timerDock.hidden = false;
-          timerDock.classList.remove('is-finished');
-          timerLabelEl.textContent = `Timer · ${label}`;
-          timerClockEl.textContent = formatClock(timerRemaining);
-          timerPauseBtn.textContent = 'Pause';
+        function syncTimerDockState() {
+          const count = timers.length;
+          timerDock.hidden = count === 0;
+          if (timerDockTitle) {
+            timerDockTitle.textContent = count === 1 ? 'Kitchen Timer (1)' : `Kitchen Timers (${count})`;
+          }
+          if (timerClearAllBtn) {
+            timerClearAllBtn.hidden = count < 2;
+          }
+          if (count === 0 && timerAddForm) {
+            timerAddForm.hidden = true;
+          }
+        }
 
-          timerInterval = setInterval(() => {
-            if (timerPaused) return;
-            timerRemaining -= 1;
-            if (timerRemaining <= 0) {
-              timerRemaining = 0;
-              clearInterval(timerInterval);
-              timerInterval = null;
-              timerClockEl.textContent = '00:00';
-              timerLabelEl.textContent = `Done! (${label})`;
-              timerDock.classList.add('is-finished');
+        function renderTimerState(timer) {
+          timer.card.classList.toggle('is-paused', timer.paused && !timer.finished);
+          timer.card.classList.toggle('is-finished', timer.finished);
+          timer.clockEl.textContent = formatClock(timer.remaining);
+          if (timer.finished) {
+            timer.statusEl.textContent = 'Done!';
+            timer.statusEl.hidden = false;
+            timer.pauseBtn.hidden = true;
+          } else if (timer.paused) {
+            timer.statusEl.textContent = 'Paused';
+            timer.statusEl.hidden = false;
+            timer.pauseBtn.hidden = false;
+            timer.pauseBtn.textContent = 'Resume';
+          } else {
+            timer.statusEl.textContent = '';
+            timer.statusEl.hidden = true;
+            timer.pauseBtn.hidden = false;
+            timer.pauseBtn.textContent = 'Pause';
+          }
+        }
+
+        function tickAllTimers() {
+          const now = Date.now();
+          let anyActive = false;
+
+          timers.forEach((timer) => {
+            if (timer.paused || timer.finished) return;
+            const remaining = Math.max(0, Math.ceil((timer.endAt - now) / 1000));
+            timer.remaining = remaining;
+            if (remaining <= 0) {
+              timer.finished = true;
+              timer.endAt = null;
+              renderTimerState(timer);
               playTimerChime();
             } else {
-              timerClockEl.textContent = formatClock(timerRemaining);
+              anyActive = true;
+              timer.clockEl.textContent = formatClock(remaining);
             }
-          }, 1000);
+          });
+
+          if (!anyActive && tickInterval) {
+            clearInterval(tickInterval);
+            tickInterval = null;
+          }
+        }
+
+        function ensureTicking() {
+          if (!tickInterval) {
+            tickInterval = setInterval(tickAllTimers, 250);
+          }
+        }
+
+        function removeTimer(id) {
+          const idx = timers.findIndex((t) => t.id === id);
+          if (idx === -1) return;
+          const [removed] = timers.splice(idx, 1);
+          removed.card.remove();
+          syncTimerDockState();
+        }
+
+        function startKitchenTimer(seconds, name) {
+          const safeSeconds = Math.max(1, Math.round(seconds));
+          const timerName = (name && name.trim()) ? name.trim() : `Timer ${nextTimerId}`;
+          const id = nextTimerId++;
+
+          const card = document.createElement('div');
+          card.className = 'timer-card';
+          card.dataset.timerId = String(id);
+
+          const display = document.createElement('div');
+          display.className = 'timer-display';
+
+          const nameInput = document.createElement('input');
+          nameInput.type = 'text';
+          nameInput.className = 'timer-name-input';
+          nameInput.value = timerName;
+          nameInput.maxLength = 40;
+          nameInput.title = 'Click to rename timer';
+          nameInput.setAttribute('aria-label', `Timer name: ${timerName}`);
+
+          const clockRow = document.createElement('div');
+          clockRow.className = 'timer-clock-row';
+
+          const clockEl = document.createElement('span');
+          clockEl.className = 'timer-clock';
+
+          const statusEl = document.createElement('span');
+          statusEl.className = 'timer-status';
+          statusEl.hidden = true;
+
+          clockRow.appendChild(clockEl);
+          clockRow.appendChild(statusEl);
+          display.appendChild(nameInput);
+          display.appendChild(clockRow);
+
+          const controls = document.createElement('div');
+          controls.className = 'timer-controls';
+
+          const pauseBtn = document.createElement('button');
+          pauseBtn.type = 'button';
+          pauseBtn.className = 'timer-btn';
+          pauseBtn.textContent = 'Pause';
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'timer-btn';
+          addBtn.title = 'Add 1 minute';
+          addBtn.textContent = '+1m';
+
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'timer-btn';
+          closeBtn.setAttribute('aria-label', `Dismiss ${timerName}`);
+          closeBtn.textContent = '×';
+
+          controls.appendChild(pauseBtn);
+          controls.appendChild(addBtn);
+          controls.appendChild(closeBtn);
+
+          card.appendChild(display);
+          card.appendChild(controls);
+
+          const timer = {
+            id,
+            name: timerName,
+            remaining: safeSeconds,
+            endAt: Date.now() + safeSeconds * 1000,
+            paused: false,
+            finished: false,
+            card,
+            clockEl,
+            statusEl,
+            pauseBtn
+          };
+
+          nameInput.addEventListener('input', () => {
+            timer.name = nameInput.value.trim() || `Timer ${timer.id}`;
+            nameInput.setAttribute('aria-label', `Timer name: ${timer.name}`);
+            closeBtn.setAttribute('aria-label', `Dismiss ${timer.name}`);
+          });
+
+          pauseBtn.addEventListener('click', () => {
+            if (timer.finished) return;
+            if (timer.paused) {
+              timer.paused = false;
+              timer.endAt = Date.now() + timer.remaining * 1000;
+              ensureTicking();
+            } else {
+              timer.remaining = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
+              timer.paused = true;
+              timer.endAt = null;
+            }
+            renderTimerState(timer);
+          });
+
+          addBtn.addEventListener('click', () => {
+            if (timer.finished) {
+              timer.finished = false;
+              timer.paused = false;
+              timer.remaining = 60;
+              timer.endAt = Date.now() + 60 * 1000;
+              ensureTicking();
+            } else if (timer.paused) {
+              timer.remaining += 60;
+            } else {
+              timer.remaining = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000)) + 60;
+              timer.endAt = Date.now() + timer.remaining * 1000;
+              ensureTicking();
+            }
+            renderTimerState(timer);
+          });
+
+          closeBtn.addEventListener('click', () => removeTimer(timer.id));
+
+          timers.push(timer);
+          timerListEl.appendChild(card);
+          renderTimerState(timer);
+          syncTimerDockState();
+          ensureTicking();
+          card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }
 
         contentEl.addEventListener('click', (e) => {
@@ -744,35 +948,40 @@
           if (!timerBtn) return;
           e.stopPropagation();
           const secs = Number(timerBtn.dataset.seconds || 60);
-          const lbl = timerBtn.dataset.label || 'Step';
-          startKitchenTimer(secs, lbl);
+          const timerName = timerBtn.dataset.name || timerBtn.dataset.label || 'Timer';
+          startKitchenTimer(secs, timerName);
         });
 
-        if (timerPauseBtn) {
-          timerPauseBtn.addEventListener('click', () => {
-            if (timerRemaining <= 0) return;
-            timerPaused = !timerPaused;
-            timerPauseBtn.textContent = timerPaused ? 'Resume' : 'Pause';
-          });
-        }
-
-        if (timerAddBtn) {
-          timerAddBtn.addEventListener('click', () => {
-            timerRemaining += 60;
-            timerDock.classList.remove('is-finished');
-            timerClockEl.textContent = formatClock(timerRemaining);
-            if (!timerInterval) {
-              startKitchenTimer(timerRemaining, 'Extended');
+        if (timerNewBtn && timerAddForm) {
+          timerNewBtn.addEventListener('click', () => {
+            timerAddForm.hidden = !timerAddForm.hidden;
+            if (!timerAddForm.hidden && timerNameInput) {
+              timerNameInput.focus();
             }
           });
         }
 
-        if (timerCloseBtn) {
-          timerCloseBtn.addEventListener('click', () => {
-            if (timerInterval) clearInterval(timerInterval);
-            timerInterval = null;
-            timerDock.hidden = true;
-            timerDock.classList.remove('is-finished');
+        if (timerAddForm) {
+          timerAddForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const mins = Number(timerMinutesInput.value);
+            if (!Number.isFinite(mins) || mins <= 0) return;
+            const customName = timerNameInput.value.trim() || `${mins} min timer`;
+            startKitchenTimer(mins * 60, customName);
+            timerNameInput.value = '';
+            timerAddForm.hidden = true;
+          });
+        }
+
+        if (timerClearAllBtn) {
+          timerClearAllBtn.addEventListener('click', () => {
+            timers.length = 0;
+            timerListEl.innerHTML = '';
+            if (tickInterval) {
+              clearInterval(tickInterval);
+              tickInterval = null;
+            }
+            syncTimerDockState();
           });
         }
 

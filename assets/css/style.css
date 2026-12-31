@@ -1812,10 +1812,11 @@ body.cook-mode-active .check-item {
   bottom: 1.25rem;
   right: 1.25rem;
   z-index: 50;
+  width: min(22.5rem, calc(100vw - 2rem));
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
   background: var(--ink);
   color: var(--bg-surface);
   border-radius: var(--radius-lg);
@@ -1827,55 +1828,186 @@ body.cook-mode-active .check-item {
   display: none !important;
 }
 
-.timer-dock.is-finished {
+.timer-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.timer-dock-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.82;
+}
+
+.timer-dock-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.timer-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25rem auto;
+  gap: 0.35rem;
+  padding-top: 0.15rem;
+}
+
+.timer-add-form[hidden] {
+  display: none !important;
+}
+
+.timer-input {
+  min-width: 0;
+  padding: 0.34rem 0.5rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid hsla(0, 0%, 100%, 0.22);
+  background: hsla(0, 0%, 100%, 0.1);
+  color: inherit;
+  font-size: 0.8rem;
+}
+
+.timer-input::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.timer-input:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  background: hsla(0, 0%, 100%, 0.16);
+}
+
+.timer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: min(45vh, 19rem);
+  overflow-y: auto;
+}
+
+.timer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-md);
+  background: hsla(0, 0%, 100%, 0.08);
+  border: 1px solid hsla(0, 0%, 100%, 0.12);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.timer-card.is-paused {
+  opacity: 0.78;
+}
+
+.timer-card.is-finished {
   background: var(--accent);
+  border-color: hsla(0, 0%, 100%, 0.25);
   color: var(--accent-contrast);
   animation: timer-pulse 1s infinite alternate;
 }
 
 @keyframes timer-pulse {
   from { transform: scale(1); }
-  to { transform: scale(1.03); }
+  to { transform: scale(1.015); }
 }
 
 .timer-display {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 0.12rem;
 }
 
-.timer-label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.75;
+.timer-name-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.05rem 0.2rem;
+  margin: -0.05rem -0.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.88;
+  text-overflow: ellipsis;
+}
+
+.timer-name-input:hover {
+  border-color: hsla(0, 0%, 100%, 0.2);
+}
+
+.timer-name-input:focus {
+  outline: none;
+  border-color: hsla(0, 0%, 100%, 0.45);
+  background: hsla(0, 0%, 100%, 0.12);
+  opacity: 1;
+}
+
+.timer-clock-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
 }
 
 .timer-clock {
   font-family: var(--font-mono);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.1;
+}
+
+.timer-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
 }
 
 .timer-controls {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
+  flex-shrink: 0;
 }
 
 .timer-btn {
-  padding: 0.3rem 0.55rem;
+  padding: 0.28rem 0.5rem;
   border-radius: var(--radius-xs);
   border: 1px solid hsla(0, 0%, 100%, 0.22);
   background: hsla(0, 0%, 100%, 0.12);
   color: inherit;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .timer-btn:hover {
   background: hsla(0, 0%, 100%, 0.24);
+}
+
+.timer-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.timer-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.timer-btn[hidden] {
+  display: none !important;
 }
 
 /* ==========================================================================
