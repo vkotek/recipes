@@ -1456,9 +1456,33 @@ main.container {
 .recipe-sidebar {
   position: sticky;
   top: 8.2rem;
+  max-height: calc(100vh - 9.2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  padding: 0 0.25rem 0.5rem 0;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+.recipe-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recipe-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.recipe-sidebar::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.recipe-sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-light);
 }
 
 .recipe-main {
@@ -2053,6 +2077,9 @@ body.cook-mode-active .check-item {
 
   .recipe-sidebar {
     position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding: 0;
   }
 }
 
@@ -2128,6 +2155,13 @@ body.cook-mode-active .check-item {
   .recipe-workspace {
     grid-template-columns: 260px 1fr;
     gap: 1.5rem;
+  }
+
+  .recipe-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
   }
 
   .recipe-section-card {
